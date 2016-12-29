@@ -8,6 +8,7 @@ This course is an introduction to the basic features of Apache Maven. You will l
 The video material lasts 1.5 hours. It's detailed and very clear for understanding.
 
 * [Maven Tutorial at Jenkov.com](http://tutorials.jenkov.com/maven/maven-tutorial.html)
+
 Nice step-by-step tutorial.
 
 
