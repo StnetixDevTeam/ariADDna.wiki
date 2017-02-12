@@ -19,7 +19,7 @@ Each source file has to specify the license at the very top of the file:
  */
 ```
 
-License header file: [contrib/header.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/header.txt)
+License header file: [doc/code-style/header.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/header.txt)
 
 
 ## Line length
