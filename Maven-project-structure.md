@@ -15,3 +15,4 @@ mvn project name | module id
 * vufs | M10
 * web-admin-ui | M4
 
+Each project build to JAR file <mvn project name>.jar (for ex.: common-utils.jar)
