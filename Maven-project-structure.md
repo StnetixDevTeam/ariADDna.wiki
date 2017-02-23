@@ -15,4 +15,5 @@ mvn project name | module id
 * vufs | M10
 * web-admin-ui | M4
 
-Each project build to JAR file mvn_project_name.jar (for ex.: common-utils.jar)
+Each project build to JAR file mvn_project_name-version.jar (for ex.: common-utils-1.0.jar).
+Version is contain two number: major.minor. Major number increment when release contain new features. Minor number increment when release contain only bugfixes.
