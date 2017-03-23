@@ -33,7 +33,7 @@ INFO: This application can contain not full functionality desktop application.
 
 ### M6 - Storage manager
 Storage Manager for save system information. For database on desktop and server use H2.
-* M6-1 - H2 in server mode.
+* M6-1 - MySQL server (1 master write + 2 slave read with loadbalancer).
 * M6-2 - DAO Layer (implementing Hibernate Entities Layer and Repository pattern).
 * M6-3 - DTO Layer (use MapStruct library implementing convert DTO to Entity and vice versa).
 
@@ -61,17 +61,17 @@ Virtual Union Filesystem release version 1.0.
 * M10-5 - Balancer Service
 
 ### M11 - Server core
-* M11-1 - server lifecycle management logic.
-* M11-2 - performance statistics.
+* M11-1 - Server lifecycle management logic.
+* M11-2 - Performance statistics.
 
 ### M12 - Desktop application core
-* M12-1 - application lifecycle management logic.
-* M12-2 - performance statistic.
+* M12-1 - Application lifecycle management logic.
+* M12-2 - Performance statistic.
 
 ### M13 - Security Service
-* M13-1 - User Authentication and Authorization Service in ariADDna web service.
+* M13-1 - User Authentication and Authorization Service in ariADDna web service use oAuth.
 
 ### M14 - Common Utils
-* M14-1 - base common exception.
-* M14-2 - logger
-* M14-3 - Date/Time
+* M14-1 - Base common exception.
+* M14-2 - Custom logger
+* M14-3 - Custom Date/Time
