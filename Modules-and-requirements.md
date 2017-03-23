@@ -32,7 +32,7 @@ INFO: This application can contain not full functionality desktop application.
 * M5-2 - Cryptographic module (investigation how we can use asymmetric keys in Web UI).
 
 ### M6 - Storage manager
-Storage Manager for save system information. For database on desktop and server use H2.
+Storage Manager for save system information. For database on desktop use H2.
 * M6-1 - MySQL server (1 master write + 2 slave read with loadbalancer).
 * M6-2 - DAO Layer (implementing Hibernate Entities Layer and Repository pattern).
 * M6-3 - DTO Layer (use MapStruct library implementing convert DTO to Entity and vice versa).
