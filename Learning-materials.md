@@ -17,7 +17,7 @@ Nice step-by-step tutorial.
 
 From the point of view ariADDna project the most valuable in this material is the first unit. The first unit will introduce you to the concept of REST from a scratch. It contains explanations about what the GET, POST, PUT and other requests are in a nutshell, URI types and HATEOAS concept.
 
-## RabbitMQ and Spring
+#### RabbitMQ and Spring
 * [Integration Spring with RabbitMQ](https://habrahabr.ru/post/262069/)
 
 How you can make queues for exchange data from service to service use RabbitMQ and Spring
