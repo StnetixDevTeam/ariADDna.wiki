@@ -33,7 +33,7 @@ Certificate Manager is component use on ariADDna client and server for managed c
 1. When ariADDna client execute connecting procedure, client read list of canceled certificates on CA and remove ariADDna server certificate from trusted storage and generate notification that "server certificate was changed" and log this event as WARN level.
 1. After remove server's certificate on client, client execute use case connect on SSL connection.
 
-**Use cases #5 - "disable client certificate": **
+**Use cases #5 - "disable client certificate":**
 1. Mark client certificate as "disabled" from trusted storage on server. 
 
 This disable client certificate action can call some other server components. For example: 
