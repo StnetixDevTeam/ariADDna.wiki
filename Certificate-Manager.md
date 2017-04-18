@@ -35,6 +35,7 @@ Use cases #4 - "change server certificate":
 
 Use cases #5 - "disable client certificate": 
 1. Mark client certificate as "disabled" from trusted storage on server. 
+
 This drop client certificate action can call some other server components. For example: 
 * server administrator can delete some client for drop connection for their;
 * security system can it if check anomaly activity;
