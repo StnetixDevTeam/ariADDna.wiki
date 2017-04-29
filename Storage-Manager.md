@@ -18,6 +18,6 @@ Also as DTO object is serializable, we can run some services on different server
 
 ## Sequences diagram
 
-[[images/storage_manager/Save_User_in_system_DB.png]]
+[[img/storage_manager/Save_User_in_system_DB.png]]
 
-[[images/storage_manager/Find_User_by_username.png]]
+[[img/storage_manager/Find_User_by_username.png]]
