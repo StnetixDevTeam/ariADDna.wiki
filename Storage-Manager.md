@@ -22,13 +22,111 @@ Also as DTO object is serializable, we can run some services on different server
 
 [[img/storage_manager/Find_User_by_username.png]]
 
+## Packages structure
+
+Base packet **com.stnetix.ariaddna.persistence** for Storage manager should be contain next sub package:
+1. **entity** - POJO classes for represent domain model for persist in DB.
+2. **repository** - interfaces for all entity objects.
+3. **services** - interfaces and implementation service for get, find and persist entity object.
+4. **dto** - serializable JavaBeans classes for represent domain model and contain bulder for simple constract.
+5. **transformers** - service classes use MapStruct library for convert DTO to Entity and vice versa
+6. **utils** - classes for helping connect to DB and read JPA configuration files (persist.xml)
+
 ## DTO class
 
-DTO classes it is serializable POJO class with builder.
+DTO classes it is serializable POJO class with inner builder.
 
 ```java
+package com.stnetix.ariaddna.persistence.dto;
 
+import java.io.Serializable;
+import java.util.UUID;
+
+public class UserDto implements Serializable {
+    private static final long serialVersionUID = -7064669949678106858L;
+    private UUID uuid;
+    private String firstName;
+    private String lastName;
+
+    private UserDto() {
+    }
+
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(UUID uuid) {
+        this.uuid = uuid;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    @Override
+    public String toString() {
+        return "UserDto{" +
+                "uuid=" + uuid +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                '}';
+    }
+
+
+    public static final class UserDtoBuilder {
+        private UserDtoBuilder() {
+        }
+
+        public static UserDtoBuilder anUserDto() {
+            return new UserDtoBuilder();
+        }
+
+        public UserDtoBuilder withUuid(UUID uuid) {
+            this.uuid = uuid;
+            return this;
+        }
+
+        public UserDtoBuilder withFirstName(String firstName) {
+            this.firstName = firstName;
+            return this;
+        }
+
+        public UserDtoBuilder withLastName(String lastName) {
+            this.lastName = lastName;
+            return this;
+        }
+
+        public UserDtoBuilder but() {
+            return anUserDto().withUuid(uuid).withFirstName(firstName).withLastName(lastName);
+        }
+
+        public UserDto build() {
+            UserDto userDto = new UserDto();
+            userDto.setUuid(uuid);
+            userDto.setFirstName(firstName);
+            userDto.setLastName(lastName);
+            return userDto;
+        }
+
+        private UUID uuid;
+        private String firstName;
+        private String lastName;
+    }
+}
 ```
+Builder can be generate use "Builder Generator" plugin for IDEA. Notice: now DTO design is not immutable.
 
 ## Entity class
 
@@ -37,25 +135,36 @@ Entity class is standard POJO class.
 See simple example for UserEntity.class:
 
 ```java
-package com.stnetix.arriadna.persistence.entity;
+package com.stnetix.ariaddna.persistence.entity;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Table;
+import java.util.UUID;
 
 @Entity
+@Table(name = "User")
 public class UserEntity {
 
     @Id
-    @GeneratedValue(strategy=GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "ID")
     private long id;
+    @Column(name = "UUID")
+    private UUID uuid;
+    @Column(name = "FIRST_NAME")
     private String firstName;
+    @Column(name = "LAST_NAME")
     private String lastName;
 
-    protected UserEntity() {}
+    protected UserEntity() {
+    }
 
-    public UserEntity(String firstName, String lastName) {
+    public UserEntity(UUID uuid, String firstName, String lastName) {
+        this.uuid = uuid;
         this.firstName = firstName;
         this.lastName = lastName;
     }
