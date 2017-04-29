@@ -1,0 +1,84 @@
+@startuml
+skinparam BoxPadding 10
+hide footbox
+title "Save User in system DB"
+
+box "some other services\nin other modules"
+participant SomeService
+end box
+
+box "storage manager module"
+participant UserService
+
+SomeService -> UserService : save(UserDto obj)
+activate SomeService
+
+UserService -> TransformerUtils : converToEntity(UserDto obj)
+activate UserService
+activate TransformerUtils
+
+TransformerUtils --> UserService : UserEntity obj
+deactivate TransformerUtils
+
+UserService -> UserRepository : persist(UserEntity obj)
+activate UserRepository
+
+database Database
+UserRepository -> Database : save data in DB
+activate Database
+
+Database --> UserRepository : success
+deactivate Database
+deactivate UserRepository
+
+UserRepository --> UserService
+deactivate UserService
+
+UserService --> SomeService
+deactivate SomeService
+end box
+@enduml
+
+@startuml
+skinparam BoxPadding 10
+hide footbox
+title "Find User by username"
+
+box "some other services\nin other modules"
+participant SomeService
+end box
+
+box "storage manager module"
+participant UserService
+participant TransformerUtils
+participant UserRepository
+database Database
+
+SomeService -> UserService : findByName(String username)
+activate SomeService
+
+
+UserService -> UserRepository : findByName(String username)
+activate UserService
+activate UserRepository
+
+database Database
+UserRepository -> Database : get data from DB
+activate Database
+
+Database --> UserRepository : data
+deactivate Database
+
+UserRepository --> UserService : UserEntity obj
+deactivate UserRepository
+
+UserService -> TransformerUtils : converToDto(UserEntity obj)
+activate TransformerUtils
+
+TransformerUtils --> UserService : UserDto obj
+deactivate TransformerUtils
+
+UserService --> SomeService : UserDto obj
+deactivate SomeService
+end box
+@enduml
