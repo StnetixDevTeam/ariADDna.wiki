@@ -52,7 +52,7 @@ See [more](http://www.baeldung.com/mapstruct).
 Last step is adding to AppConfiguretion.class in package **com.stnetix.ariaddna.persistence.utils** your <YourEntity>Service class and Repository. 
 To tall Spring which entities create.
 
-##Tests
+## Tests
 And finaly as practice shows you need to create testcases to each service.
 Your testclasses must be annotated as on example:
 ```java
