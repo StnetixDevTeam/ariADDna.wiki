@@ -2,7 +2,7 @@
 ## Building one artefact which includes two servlets.
 Два сервлета на одном порту разместить не получится. В связи с этим необходимо использовать в качестве сервлет-контейнера контейнер с возможностью изменения порта. EmbeddedServletContainerCustomizer содержит метот customize(ConfigurableEmbeddedServletContainer configurableEmbeddedServletContainer), позволяющий изменит порт для сервлета.
 
-It is impossible to allocate two servlets at one port. To overcome this restriction one needs to use a servlet-container with the ability to change a port number of a servlet. The method **customize(ConfigurableEmbeddedServletContainer configurableEmbeddedServletContainr)** of the class **EmbeddedServletContainerCustomizer** implements the mentioned functionality. 
+It is impossible to allocate two servlets at one port. To overcome this restriction one needs to use a servlet-container with the ability to change a port number of a servlet. The method _**customize(ConfigurableEmbeddedServletContainer configurableEmbeddedServletContainr)**_ of the class _**EmbeddedServletContainerCustomizer**_ implements the mentioned functionality. 
  
 Step 1. Maven pom.xml of root
 ```xml
