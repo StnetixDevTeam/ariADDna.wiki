@@ -1,6 +1,10 @@
 ## Сборка одного артефакта, включающего в себя 2 сервлета.
+## Building one artefact which includes two servlets.
 Два сервлета на одном порту разместить не получится. В связи с этим необходимо использовать в качестве сервлет-контейнера контейнер с возможностью изменения порта. EmbeddedServletContainerCustomizer содержит метот customize(ConfigurableEmbeddedServletContainer configurableEmbeddedServletContainer), позволяющий изменит порт для сервлета.
-### Шаг 1. Maven pom.xml of root
+
+It is impossible to allocate two servlets at one port. To overcome this restriction one needs to use a servlet-container with the ability to change a port number of a servlet. The method **customize(ConfigurableEmbeddedServletContainer configurableEmbeddedServletContainr)** of the class **EmbeddedServletContainerCustomizer** implements the mentioned functionality. 
+ 
+Step 1. Maven pom.xml of root
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -46,15 +50,15 @@
 
 </project>
 ```
-### Шаг 2. Структура проекта.
-3 модуля
+### Step 2. The structure of the project.
+The are three modules:
 * firstservlet
 * secondservlet
 * server-core
 
 ![structure](https://github.com/vasap87/Images/blob/master/structure1.png?raw=true)
 
-### Шаг 3. Modules Pom.xml and configuration classes
+### Step 3. Modules of Pom.xml and configuration classes
 firstservlet pom.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
