@@ -33,6 +33,6 @@ _Примечание: в первом релизе размер чанка ст
 - тип
 - ? 
 
-[Сценарии взаимодейстия клиента ariADDna с локальным устройством пользователя и внешними облаками](https://github.com/StnetixDevTeam/ariADDna/wiki/VUFS-release-1.0-Cases)
+### [Сценарии взаимодейстия клиента ariADDna с локальным устройством пользователя и внешними облаками](https://github.com/StnetixDevTeam/ariADDna/wiki/VUFS-release-1.0-Cases)
 
-[Функциональные требования к VUFS](https://github.com/StnetixDevTeam/ariADDna/wiki/VUFS-release-1.0-Functional-requirements)
+### [Функциональные требования к VUFS](https://github.com/StnetixDevTeam/ariADDna/wiki/VUFS-release-1.0-Functional-requirements)
