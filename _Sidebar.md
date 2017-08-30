@@ -1,4 +1,4 @@
 # Table of contents
 * VUFS
-  * [[General Description|VUFS release 1.0]]
-  * [[Use cases]]
+  * [[General Description|VUFS General Description (Release 1.0)]]
+  * [[Use cases|VUFS Use Cases (Release 1.0)]]
