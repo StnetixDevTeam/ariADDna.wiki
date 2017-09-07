@@ -44,4 +44,4 @@ Server contains main parts:
 Virtual Union Filesystem (VUFS) - it is distribution manager. This manager contains indexes and meta information about distribution parts for storage of files. Manage file synchronization on all devices connected to ariADDna service.
 VUFS Snapshot - current state VUFS, contains list of all exists files and meta information (ACL, properties and other system information).
 
-**[see additional information about VUFS](https://github.com/StnetixDevTeam/ariADDna/wiki/VUFS-General-Description(Release-1.0)**
+**[see additional information about VUFS](https://github.com/StnetixDevTeam/ariADDna/wiki/VUFS-General-Description-%28Release-1.0%29)**
