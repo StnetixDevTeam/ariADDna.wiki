@@ -19,7 +19,7 @@ Each source file has to specify the license at the very top of the file:
  */
 ```
 
-License header file: [doc/codestyle/header.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.txt)
+License header file: [doc/codestyle/header.txt](https://github.com/kosmoflyko/ariADDna/blob/master/doc/codestyle/header.txt)
 
 ### Add Copyright to IntelliJ
 
@@ -38,7 +38,7 @@ Second step add copyright profiles.
 * Open File -> Settings.
 * Type "Copyright" into search string and select "Copyright profiles".
 * Press "+" icon for add new profiles and type name "stnetix.com".
-* Copy Velocity template from file [doc/codestyle/header.idea.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.idea.txt).
+* Copy Velocity template from file [doc/codestyle/header.idea.txt](https://github.com/kosmoflyko/ariADDna/blob/master/doc/codestyle/header.idea.txt).
 * Press "Apply".
 * Select into settings tree view "Copyright"
 * Press "+" icon for add new references scope to copyright.
@@ -124,12 +124,12 @@ Checkstyle runs as part of maven `validate` lifecycle.
 
 You can call it manually like `./mvnw validate` or `./mvnw checkstyle:checkstyle`.
 
-checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
+checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/kosmoflyko/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
 
 
 ## Formatter Setting
 
-For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
+For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/kosmoflyko/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
 
 ### IntelliJ
 
@@ -139,7 +139,7 @@ IntelliJ can import eclipse formatter file.
 * Type "Code" into search string and select "Code Style".
 * Press button "Manage" and "Import..." in the next open dialog.
 * Select "Eclipse XML Profile" and press "Ok"
-* In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
+* In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/kosmoflyko/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
 * Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
 
 
@@ -147,5 +147,5 @@ IntelliJ can import eclipse formatter file.
 
 Setting java package import order
 
-1. Update `.idea/codeStyleSettings.xml` with [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml)
+1. Update `.idea/codeStyleSettings.xml` with [doc/codestyle/idea-java-style.xml](https://github.com/kosmoflyko/ariADDna/blob/master/doc/codestyle/idea-java-style.xml)
 1. Restart IntelliJ
