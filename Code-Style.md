@@ -19,8 +19,31 @@ Each source file has to specify the license at the very top of the file:
  */
 ```
 
-License header file: [doc/code-style/header.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/header.txt)
+License header file: [doc/codestyle/header.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.txt)
 
+### Add Copyright to IntelliJ
+
+First step add new scope "stnetix.com". 
+
+* Open File -> Settings.
+* Type "Scopes" into search string and select "Scopes".
+* Press "+" icon for add new scope and type name "stnetix.com" and select "Share scope".
+* Select "Production Classes", "Test Classes" and press "Include Recursively".
+* Press "Apply".
+
+So you can read the [official instruction from JetBrains](https://www.jetbrains.com/help/idea/scopes.html).
+
+Second step add copyright profiles.
+
+* Open File -> Settings.
+* Type "Copyright" into search string and select "Copyright profiles".
+* Press "+" icon for add new profiles and type name "stnetix.com".
+* Copy Velocity template from file [doc/codestyle/header.idea.txt](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.idea.txt).
+* Press "Apply".
+* Select into settings tree view "Copyright"
+* Press "+" icon for add new references scope to copyright.
+* Set "stnetix.com" as scope and copyright.
+* Press "Apply".
 
 ## Line length
 
@@ -52,13 +75,13 @@ Do not append the comment at the end of the line.
 
 **Wrong**
 ```java
-  connection.setLoggingLevel(Level.OFF);  // setting log level OFF
+  KeyStorePassword password = transformer.keyStorePasswordDTOToEntity(passwordDTO);  // get Password Entity from DTO 
 ```
 
 **Correct**
 ```java
-  // setting log level OFF
-  connection.setLoggingLevel(Level.OFF);
+  // get Password Entity from DTO 
+  KeyStorePassword password = transformer.keyStorePasswordDTOToEntity(passwordDTO);
 ```
 
 ## Commit message
@@ -90,11 +113,9 @@ Further paragraphs come after blank lines.
     between, but conventions vary here
 ```
 
+
 - 50 char in title
 - Wrap the body at 72 char or less
-
-
-
 
 
 ## Checkstyle
@@ -103,29 +124,30 @@ Checkstyle runs as part of maven `validate` lifecycle.
 
 You can call it manually like `./mvnw validate` or `./mvnw checkstyle:checkstyle`.
 
-checkstyle file: [checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/checkstyle.xml)
+checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
 
 
 # IDE Settings
 
 ## Formatter
 
-For both Eclipse and IntellJ, import [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
+For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
 
 ### IntelliJ
 
 IntelliJ can import eclipse formatter file.
 
-`Preference` - `Editor` - `Code Style` - `Manage` - `Import`
-
-Import `doc/code-style/eclipse-java-style.xml`.
-
-Once "Ariaddna style" is imported, select it and click "Copy to Project"
+* Open File -> Settings.
+* Type "Code" into search string and select "Code Style".
+* Press button "Manage" and "Import..." in the next open dialog.
+* Select "Eclipse XML Profile" and press "Ok"
+* In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
+* Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
 
 
 ## IntelliJ Specific
 
 ### Setting java package import order
 
-1. Update `.idea/codeStyleSettings.xml` with [doc/code-style/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/idea-java-style.xml)
+1. Update `.idea/codeStyleSettings.xml` with [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml)
 1. Restart IntelliJ
