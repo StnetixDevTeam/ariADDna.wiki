@@ -1,4 +1,4 @@
-# Basics
+# Codestyle and Copyright IDE Settings
 
 ## License
 
@@ -127,9 +127,7 @@ You can call it manually like `./mvnw validate` or `./mvnw checkstyle:checkstyle
 checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
 
 
-# IDE Settings
-
-## Formatter
+## Formatter Setting
 
 For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
 
@@ -145,9 +143,9 @@ IntelliJ can import eclipse formatter file.
 * Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
 
 
-## IntelliJ Specific
+#### IntelliJ Specific
 
-### Setting java package import order
+Setting java package import order
 
 1. Update `.idea/codeStyleSettings.xml` with [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml)
 1. Restart IntelliJ
