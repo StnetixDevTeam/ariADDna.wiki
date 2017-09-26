@@ -141,11 +141,22 @@ IntelliJ can import eclipse formatter file.
 * Select "Eclipse XML Profile" and press "Ok"
 * In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
 * Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
+* Select in tree view "Editor" -> "CodeStyle" -> "Java" and select "Scheme" as "Stnetix CodeProfile".
+* Press "Apply".
 
 
 #### IntelliJ Specific
 
-Setting java package import order
+Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml) file.
 
 1. Update `.idea/codeStyleSettings.xml` with [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml)
 1. Restart IntelliJ
+
+* Open File -> Settings.
+* Type "Code" into search string and select "Code Style".
+* Press button "Manage" and "Import..." in the next open dialog.
+* Select "IDEA CodeStyle XML" and press "Ok"
+* In the next dialog selected select file [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml).
+* On "Import Scheme" dialog select from "Stnetix CodeProfile" to set checkbox "Current scheme".
+* Press button "Close".
+* Press "Apply".
