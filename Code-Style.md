@@ -180,3 +180,5 @@ IntelliJ with plugin checkstyle can online show chechstyle issue in the editor a
 * Press "Finish"
 * Set "Active" checkbox.
 * Set "Apply" and "Ok" button.
+
+After this steps on "Toolbar Buttons" you can see button "CheckStyle". If you press this button you can see CheckStyle tab. On the this tab you can chek some files or packages on codestyle issue. For it set "Rules" as "stnetix.com" and press on of a button "Check Current File", "Check Module", "Check Project", "Check All Modified Files" or "Check Files in the Current Change List". After it in right area you can see list of issue.
