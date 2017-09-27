@@ -160,3 +160,23 @@ Because some setting we can't import from Eclipse, we should did import other se
 * On "Import Scheme" dialog select from "Stnetix CodeProfile" to set checkbox "Current scheme".
 * Press button "Close".
 * Press "Apply".
+
+
+#### Add CheckStyle plugin to IntelliJ
+
+IntelliJ with plugin checkstyle can online show chechstyle issue in the editor area. For install this plugin did:
+
+* Open "File" -> "Settings" -> "Plugins" and press button "Browse repositories...".
+* Type "checkstyle" in the search string.
+* Select and install "CheckStyle-IDEA" plugin.
+* Restart IntelliJ
+* After restart open "File" -> "Settings"
+* Type "checkstyle" in the search string and select "Checkstyle" from tree view
+* In "Configuration File" table press "+"
+* In the opened dialog set "Description" as "stnetix.com"
+* "Use a local Checkstyle file", browse path to file [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml) and set checkbox "Store relative to project location".
+* Press "Next" button.
+* In the table add value absolute path to [doc/codestyle/header.regexp](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.regexp) file.
+* Press "Finish"
+* Set "Active" checkbox.
+* Set "Apply" and "Ok" button.
