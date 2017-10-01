@@ -9,8 +9,8 @@ For use pmd static analyzer in pom.xml added [maven-pmd-plugin](https://maven.ap
 For IntelliJ exist pmd integration plugin. You can install it from standard repository.
 
 * Open "File" -> "Settings" -> "Plugins" and press button "Browse repositories...".
-* Type "PMDplugin" in the search string.
-* Select and install "CheckStyle-IDEA" plugin.
+* Type "pmd" in the search string.
+* Select and install "PMDplugin" plugin.
 * Restart IntelliJ
 
 
