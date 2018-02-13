@@ -169,21 +169,9 @@ SQLite БД используемая в системных целях, напр�
 
 ## Service interaction sequences  ##
 
-### Create full snapshot ###
-
-[[img/vufs/create_1.png]]
-
-### Create new directory on VUFS ###
-
-[[img/vufs/create_2.png]]
-
 ### Create new file on VUFS ###
 
 [[img/vufs/create_3.png]]
-
-### Delete exists directory on VUFS ###
-
-[[img/vufs/delete_1.png]]
 
 ### Delete exists file on VUFS (case 1) ###
 
@@ -196,18 +184,6 @@ In this case metafile don't include to any snapshot.
 In this case metafile include in one or more snapshot.
 
 [[img/vufs/delete_3.png]]
-
-### Delete full snapshot (case 1) ###
-
-In this case block include to mastertable or any other snapshot.
-
-[[img/vufs/delete_4.png]]
-
-### Delete full snapshot (case 2) ###
-
-In this case block not include to mastertable or any other snapshot.
-
-[[img/vufs/delete_5.png]]
 
 ### Modificate content exists file on VUFS (case 1) ###
 
@@ -238,3 +214,27 @@ It's simple method use overwrite all blocks incude in metafile.
 It's method upload only chages blocks.
 
 [[img/vufs/modif_5.png]]
+
+### Create new directory on VUFS ###
+
+[[img/vufs/create_2.png]]
+
+### Delete exists directory on VUFS ###
+
+[[img/vufs/delete_1.png]]
+
+### Create full snapshot ###
+
+[[img/vufs/create_1.png]]
+
+### Delete full snapshot (case 1) ###
+
+In this case block include to mastertable or any other snapshot.
+
+[[img/vufs/delete_4.png]]
+
+### Delete full snapshot (case 2) ###
+
+In this case block not include to mastertable or any other snapshot.
+
+[[img/vufs/delete_5.png]]
