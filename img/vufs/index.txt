@@ -1,0 +1,13 @@
+create_1 	create full snapshot
+create_2 	create new directory on VUFS
+create_3 	create new file on VUFS
+delete_1 	delete exists directory on VUFS
+delete_2 	delete exists file on VUFS (file don't include in any snapshot)
+delete_3 	delete exists file on VUFS (file include in one or more snapshot)
+delete_4 	delete full snapshot (block include to mastertable or any other snapshot)
+delete_5 	delete full snapshot (block not include to mastertable or any other snapshot)
+modif_1		modificate content exists file on VUFS (new block equals old block exist in metatable and not include to any snapshot)
+modif_2		modificate content exists file on VUFS (new block not equals old block exist in metatable and old block include to some snapshot)
+modif_3		modificate content exists file on VUFS (new block not equals old block exist in metatable and old block not include to any snapshot)
+modif_4		modificate content exists file on VUFS (simple method  use overwrite all blocks)
+modif_5		modificate exists directory on VUFS
