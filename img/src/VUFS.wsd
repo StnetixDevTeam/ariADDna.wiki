@@ -1,0 +1,521 @@
+@startuml create new file on VUFS
+Local_Service -> Syncronization_service: handle change on FS\ncreate local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget added local files
+loop for each local file:
+Syncronization_service -> VUFS_service: create new metafile
+Syncronization_service <-- VUFS_service: metafile
+loop for each block:
+Syncronization_service -> Block_Manipulation_service: get next block
+activate Block_Manipulation_service
+Block_Manipulation_service -> Block_Manipulation_service: create next block from local file
+Syncronization_service <-- Block_Manipulation_service: block
+deactivate Block_Manipulation_service
+Syncronization_service -> Cloud_Transfer_service: upload block on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get location for new block
+activate Allocate_service
+Allocate_service -> Resource_Policy_service: get free resource
+activate Resource_Policy_service
+Allocate_service <-- Resource_Policy_service: free resources
+deactivate Resource_Policy_service
+Allocate_service -> VUFS_service: get strategy of metafile for current block
+Allocate_service <-- VUFS_service: strategy
+Allocate_service -> Allocate_service: calculating location
+Cloud_Transfer_service <-- Allocate_service: location
+deactivate Allocate_service
+loop on each location:
+Cloud_Transfer_service -> Cloud_Transfer_service: upload on cloud location
+Cloud_Transfer_service -> Cloud_Transfer_service: get operation statistics
+Cloud_Transfer_service -> Statistic_service: update statistics
+activate Statistic_service
+Statistic_service -> Statistic_service: collected statistic on store
+Statistic_service -> Resource_Policy_service: update use resource
+deactivate Statistic_service
+Cloud_Transfer_service -> Allocate_service: commit location for block
+activate Allocate_service
+Allocate_service -> VUFS_service: set location for block metafile
+deactivate Allocate_service
+Syncronization_service <-- Cloud_Transfer_service: block succefull upload
+end
+deactivate Cloud_Transfer_service
+end
+deactivate Syncronization_service
+end
+@enduml
+
+@startuml create new directory on VUFS
+Local_Service -> Syncronization_service: handle change on FS\ncreate local directory
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget added local files and directories
+Syncronization_service -> Syncronization_service: get next local file (directory)\nfrom changes
+loop for each directory:
+Syncronization_service -> VUFS_service: create new metafile
+Syncronization_service <-- VUFS_service: metafile
+Syncronization_service -> Syncronization_service: get child files from directory\nfrom changes
+loop for each file:
+Syncronization_service -> Syncronization_service: create new child file on VUFS
+
+... wait create new file on VUFS\n(see sequences create new file \ directory on VUFS) ...
+
+Syncronization_service <-- Syncronization_service: child metafile
+Syncronization_service -> VUFS_service: add uuid of child metafile\nto field "child files uuid"
+end
+deactivate Syncronization_service
+end
+@enduml
+
+@startuml delete exists directory on VUFS
+Local_Service -> Syncronization_service: handle change on FS\ndelete local directory
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget deleted directories
+loop for each local directory:
+Syncronization_service -> VUFS_service: get metafile in master metatable
+Syncronization_service <-- VUFS_service: metafile
+Syncronization_service -> Syncronization_service: get child metafiles from current metafile
+loop for each file:
+Syncronization_service -> Syncronization_service: delete exists child file on VUFS
+
+... wait delete exists child file on VUFS\n(see both sequences delete exists file on VUFS) ...
+
+Syncronization_service <-- Syncronization_service: child metafile
+Syncronization_service -> VUFS_service: delete uuid of child metafile\nfrom field "child files uuid"
+end
+Syncronization_service -> VUFS_service: delete metafile (for directory) in master metatable
+deactivate Syncronization_service
+end
+@enduml
+
+@startuml modificate exists directory on VUFS
+Local_Service -> Syncronization_service: handle change on FS\nmodificate local directory
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget modificate local files and directories
+Syncronization_service -> Syncronization_service: get created directories
+loop for each added local directory:
+
+... wait create directory on VUFS\n(see sequences create new file \ directory on VUFS) ...
+
+end
+Syncronization_service -> Syncronization_service: get deleted directories
+loop for each deleted local directory:
+
+... wait delete exists directory on VUFS\n(see both sequences delete exists file \ directory on VUFS) ...
+
+end
+loop for each modificate directory:
+Syncronization_service -> VUFS_service: modification properties metafile\n(for directory) in master metatable
+end
+deactivate Syncronization_service
+@enduml
+
+@startuml delete exists file on VUFS (file don't include in any snapshot)
+Local_Service -> Syncronization_service: handle change on FS\ndelete local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget delete local files
+loop for each local file:
+Syncronization_service -> VUFS_service: get metafile in master metatable
+Syncronization_service <-- VUFS_service: metafile
+loop for each block:
+Syncronization_service -> Block_Manipulation_service: get next block uuid from exists metafile
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: block uuid
+deactivate Block_Manipulation_service
+Syncronization_service -> Cloud_Transfer_service: delete block by uuid on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get locations for exists block
+activate Allocate_service
+Allocate_service -> VUFS_service: get allocation for block by uuid in master metatable
+Allocate_service <-- VUFS_service: locations
+Allocate_service -> VUFS_service: is block include in any snapshot metatables
+Allocate_service <-- VUFS_service: no
+Cloud_Transfer_service <-- Allocate_service: locations
+deactivate Allocate_service
+loop on each location:
+Cloud_Transfer_service -> Cloud_Transfer_service: delete block by uuid on cloud location
+Cloud_Transfer_service -> Cloud_Transfer_service: get operation statistics
+Cloud_Transfer_service -> Statistic_service: update statistics
+activate Statistic_service
+Statistic_service -> Statistic_service: collected statistic on store
+Statistic_service -> Resource_Policy_service: update use resource
+deactivate Statistic_service
+Syncronization_service <-- Cloud_Transfer_service: block succefull delete
+end
+deactivate Cloud_Transfer_service
+end
+Syncronization_service -> VUFS_service: delete metafile in master metatable
+deactivate Syncronization_service
+end
+@enduml
+
+@startuml delete exists file on VUFS (file include in one or more snapshot)
+Local_Service -> Syncronization_service: handle change on FS\ndelete local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget delete local files
+loop for each local file:
+Syncronization_service -> VUFS_service: get metafile in master metatable
+Syncronization_service <-- VUFS_service: metafile
+loop for each block:
+Syncronization_service -> Block_Manipulation_service: get next block uuid from exists metafile
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: block uuid
+deactivate Block_Manipulation_service
+Syncronization_service -> Cloud_Transfer_service: delete block by uuid on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get locations for exists block
+activate Allocate_service
+Allocate_service -> VUFS_service: get allocation for block by uuid in master metatable
+Allocate_service <-- VUFS_service: locations
+Allocate_service -> VUFS_service: is block include in any snapshot metatables
+Allocate_service <-- VUFS_service: yes
+Cloud_Transfer_service X-- Allocate_service: for break deleting process\nreturn pseudo location SNAP_LOC
+deactivate Allocate_service
+Syncronization_service X-- Cloud_Transfer_service: can't delete block\nsome snapshot include this block 
+deactivate Cloud_Transfer_service
+end
+Syncronization_service -> VUFS_service: delete metafile in master metatable
+deactivate Syncronization_service
+end
+@enduml
+
+@startuml modificate content exists file on VUFS (simple method: use overwrite all blocks)
+Local_Service -> Syncronization_service: handle change on FS\nmodificate local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget modificate local files
+loop for each local file:
+Syncronization_service -> VUFS_service: get metafile in master metatable
+Syncronization_service <-- VUFS_service: metafile
+
+... wait delete metafile on VUFS\n(see both sequences delete exists file on VUFS) ...
+
+Syncronization_service -> VUFS_service: create metafile in master metatable
+Syncronization_service <-- VUFS_service: metafile
+
+... wait create metafile on VUFS\n(see sequences create new file on VUFS) ...
+
+Syncronization_service -> VUFS_service: modification properties metafile\n in master metatable
+end
+deactivate Syncronization_service
+@enduml
+
+@startuml modificate content exists file on VUFS (new block not equals old block exist in metatable and old block not include to any snapshot)
+Local_Service -> Syncronization_service: handle change on FS\nmodificate local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget modificate local files
+loop for each local file:
+Syncronization_service -> VUFS_service: get metafile in master metatable by change path
+Syncronization_service <-- VUFS_service: metafile
+loop for each block:
+Syncronization_service -> Block_Manipulation_service: get next block from local file
+activate Block_Manipulation_service
+Block_Manipulation_service -> Block_Manipulation_service: create next block from local file
+Syncronization_service <-- Block_Manipulation_service: block
+deactivate Block_Manipulation_service
+
+Syncronization_service -> Block_Manipulation_service: is block exists on current master metatable
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: no
+deactivate Block_Manipulation_service
+
+Syncronization_service -> VUFS_service: is present block with current block number in metafile
+Syncronization_service <- VUFS_service: yes
+
+Syncronization_service -> Cloud_Transfer_service: upload new block on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get location for new block
+activate Allocate_service
+Allocate_service -> Resource_Policy_service: get free resource
+activate Resource_Policy_service
+Allocate_service <-- Resource_Policy_service: free resources
+deactivate Resource_Policy_service
+Allocate_service -> VUFS_service: get strategy of metafile for current block
+Allocate_service <-- VUFS_service: strategy
+Allocate_service -> Allocate_service: calculating location
+Cloud_Transfer_service <-- Allocate_service: location
+deactivate Allocate_service
+loop on each location:
+Cloud_Transfer_service -> Cloud_Transfer_service: upload on cloud location
+Cloud_Transfer_service -> Cloud_Transfer_service: get operation statistics
+Cloud_Transfer_service -> Statistic_service: update statistics
+activate Statistic_service
+Statistic_service -> Statistic_service: collected statistic on store
+Statistic_service -> Resource_Policy_service: update use resource
+deactivate Statistic_service
+Syncronization_service <-- Cloud_Transfer_service: pre-commit new block location to metafile
+deactivate Cloud_Transfer_service
+end
+
+Syncronization_service -> Block_Manipulation_service: get old block uuid by block number from exists metafile
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: old block uuid
+deactivate Block_Manipulation_service
+Syncronization_service -> Cloud_Transfer_service: delete old  block by uuid on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get locations for exists block
+activate Allocate_service
+Allocate_service -> VUFS_service: get allocation for old block by uuid in master metatable
+Allocate_service <-- VUFS_service: locations
+Allocate_service -> VUFS_service: is old block include in any snapshot metatables
+Allocate_service <-- VUFS_service: no
+Cloud_Transfer_service <-- Allocate_service: locations
+deactivate Allocate_service
+loop on each location:
+Cloud_Transfer_service -> Cloud_Transfer_service: delete old block by uuid on cloud location
+Cloud_Transfer_service -> Cloud_Transfer_service: get operation statistics
+Cloud_Transfer_service -> Statistic_service: update statistics
+activate Statistic_service
+Statistic_service -> Statistic_service: collected statistic on store
+Statistic_service -> Resource_Policy_service: update use resource
+deactivate Statistic_service
+Syncronization_service <-- Cloud_Transfer_service: block succefull delete
+deactivate Cloud_Transfer_service
+end
+Syncronization_service -> VUFS_service: commit delete old block from metafile
+
+
+Syncronization_service -> Allocate_service: commit location for new block
+activate Allocate_service
+Allocate_service -> VUFS_service: set location for new block in metafile
+deactivate Allocate_service
+
+end
+Syncronization_service -> VUFS_service: modification properties metafile\n in master metatable
+end
+deactivate Syncronization_service
+@enduml
+
+@startuml modificate content exists file on VUFS (new block equals old block exist in metatable and not include to any snapshot)
+Local_Service -> Syncronization_service: handle change on FS\nmodificate local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget modificate local files
+loop for each local file:
+Syncronization_service -> VUFS_service: get metafile in master metatable by change path
+Syncronization_service <-- VUFS_service: metafile
+loop for each block:
+Syncronization_service -> Block_Manipulation_service: get next block from local file
+activate Block_Manipulation_service
+Block_Manipulation_service -> Block_Manipulation_service: create next block from local file
+Syncronization_service <-- Block_Manipulation_service: block
+deactivate Block_Manipulation_service
+
+Syncronization_service -> Block_Manipulation_service: is block exists on current master metatable
+activate Block_Manipulation_service
+Syncronization_service X-- Block_Manipulation_service: yes
+deactivate Block_Manipulation_service
+
+end
+Syncronization_service -> VUFS_service: modification properties metafile\n in master metatable
+end
+deactivate Syncronization_service
+@enduml
+
+@startuml modificate content exists file on VUFS (new block not equals old block exist in metatable and old block include to some snapshot)
+Local_Service -> Syncronization_service: handle change on FS\nmodificate local files
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: parse changes\nget modificate local files
+loop for each local file:
+Syncronization_service -> VUFS_service: get metafile in master metatable by change path
+Syncronization_service <-- VUFS_service: metafile
+loop for each block:
+Syncronization_service -> Block_Manipulation_service: get next block from local file
+activate Block_Manipulation_service
+Block_Manipulation_service -> Block_Manipulation_service: create next block from local file
+Syncronization_service <-- Block_Manipulation_service: block
+deactivate Block_Manipulation_service
+
+Syncronization_service -> Block_Manipulation_service: is block exists on current master metatable
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: no
+deactivate Block_Manipulation_service
+
+Syncronization_service -> VUFS_service: is present block with current block number in metafile
+Syncronization_service <- VUFS_service: yes
+
+Syncronization_service -> Cloud_Transfer_service: upload new block on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get location for new block
+activate Allocate_service
+Allocate_service -> Resource_Policy_service: get free resource
+activate Resource_Policy_service
+Allocate_service <-- Resource_Policy_service: free resources
+deactivate Resource_Policy_service
+Allocate_service -> VUFS_service: get strategy of metafile for current block
+Allocate_service <-- VUFS_service: strategy
+Allocate_service -> Allocate_service: calculating location
+Cloud_Transfer_service <-- Allocate_service: location
+deactivate Allocate_service
+loop on each location:
+Cloud_Transfer_service -> Cloud_Transfer_service: upload on cloud location
+Cloud_Transfer_service -> Cloud_Transfer_service: get operation statistics
+Cloud_Transfer_service -> Statistic_service: update statistics
+activate Statistic_service
+Statistic_service -> Statistic_service: collected statistic on store
+Statistic_service -> Resource_Policy_service: update use resource
+deactivate Statistic_service
+Syncronization_service <-- Cloud_Transfer_service: pre-commit new block location to metafile
+deactivate Cloud_Transfer_service
+end
+
+Syncronization_service -> Block_Manipulation_service: get old block uuid by block number from exists metafile
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: old block uuid
+deactivate Block_Manipulation_service
+Syncronization_service -> Cloud_Transfer_service: delete old  block by uuid on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get locations for exists block
+activate Allocate_service
+Allocate_service -> VUFS_service: get allocation for old block by uuid in master metatable
+Allocate_service <-- VUFS_service: locations
+Allocate_service -> VUFS_service: is old block include in any snapshot metatables
+Allocate_service X-- VUFS_service: yes
+Cloud_Transfer_service <-- Allocate_service: for break deleting process\nreturn pseudo location SNAP_LOC
+deactivate Allocate_service
+Syncronization_service <-- Cloud_Transfer_service: can't delete old block, block include to some snapshot
+deactivate Cloud_Transfer_service
+Syncronization_service -> VUFS_service: commit delete old block from only current master metafile
+
+Syncronization_service -> Allocate_service: commit location for new block
+activate Allocate_service
+Allocate_service -> VUFS_service: set location for new block in metafile
+deactivate Allocate_service
+
+end
+Syncronization_service -> VUFS_service: modification properties metafile\n in master metatable
+end
+deactivate Syncronization_service
+@enduml
+
+@startuml create full snapshot
+Some_service -> Syncronization_service: make snapshot
+activate Syncronization_service
+Syncronization_service -> VUFS_service: make snapshot
+activate VUFS_service
+VUFS_service -> VUFS_service: full copy master metatable to snapshot list
+Syncronization_service <-- VUFS_service: snapshot
+deactivate VUFS_service
+deactivate Syncronization_service
+@enduml
+
+@startuml delete full snapshot (block not include to mastertable or any other snapshot)
+Some_service -> Syncronization_service: delete snapshot
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: get next metafile from snapshot
+loop for each metafile:
+Syncronization_service -> VUFS_service: get metafile from snapshot
+Syncronization_service <-- VUFS_service: metafile
+Syncronization_service -> Block_Manipulation_service: get next block from exists metafile
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: block
+deactivate Block_Manipulation_service
+loop for each block:
+Syncronization_service -> VUFS_service: is block include to master metatable
+Syncronization_service <-- VUFS_service: no
+Syncronization_service -> VUFS_service: get count snapshots include block
+Syncronization_service <-- VUFS_service: count = 1
+
+Syncronization_service -> Cloud_Transfer_service: delete block on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get locations for exists block
+activate Allocate_service
+Allocate_service -> VUFS_service: get allocation for block in master metatable
+Allocate_service <-- VUFS_service: locations
+Allocate_service -> VUFS_service: is block include in any snapshot metatables
+Allocate_service <-- VUFS_service: no
+Cloud_Transfer_service <-- Allocate_service: locations
+deactivate Allocate_service
+loop on each location:
+Cloud_Transfer_service -> Cloud_Transfer_service: delete block on cloud location
+Cloud_Transfer_service -> Cloud_Transfer_service: get operation statistics
+Cloud_Transfer_service -> Statistic_service: update statistics
+activate Statistic_service
+Statistic_service -> Statistic_service: collected statistic on store
+Statistic_service -> Resource_Policy_service: update use resource
+deactivate Statistic_service
+Syncronization_service <-- Cloud_Transfer_service: block succefull delete
+end
+deactivate Cloud_Transfer_service
+
+end
+Syncronization_service -> VUFS_service: delete metafile from snaphot
+end
+Syncronization_service -> VUFS_service: delete snapshot
+activate VUFS_service
+Syncronization_service <-- VUFS_service: result
+deactivate VUFS_service
+deactivate Syncronization_service
+@enduml
+
+@startuml delete full snapshot (block include to mastertable or any other snapshot)
+Some_service -> Syncronization_service: delete snapshot
+activate Syncronization_service
+Syncronization_service -> Syncronization_service: get next metafile from snapshot
+loop for each metafile:
+Syncronization_service -> VUFS_service: get metafile from snapshot
+Syncronization_service <-- VUFS_service: metafile
+Syncronization_service -> Block_Manipulation_service: get next block from exists metafile
+activate Block_Manipulation_service
+Syncronization_service <-- Block_Manipulation_service: block
+deactivate Block_Manipulation_service
+loop for each block:
+Syncronization_service -> VUFS_service: is block include to master metatable
+Syncronization_service <-- VUFS_service: yes or no
+Syncronization_service -> VUFS_service: get count snapshots include block
+Syncronization_service <-- VUFS_service: count > 1
+
+Syncronization_service -> Cloud_Transfer_service: delete block on clouds
+activate Cloud_Transfer_service
+Cloud_Transfer_service -> Allocate_service: get locations for exists block
+activate Allocate_service
+Allocate_service -> VUFS_service: get allocation for block in master metatable
+Allocate_service <-- VUFS_service: locations
+Allocate_service -> VUFS_service: is block include in any snapshot metatables
+Allocate_service <-- VUFS_service: yes
+Cloud_Transfer_service X-- Allocate_service: for break deleting process\nreturn pseudo location SNAP_LOC
+deactivate Allocate_service
+Syncronization_service X-- Cloud_Transfer_service: can't delete block\nsome metatable include this block 
+deactivate Cloud_Transfer_service
+
+end
+Syncronization_service -> VUFS_service: delete metafile from snaphot
+end
+Syncronization_service -> VUFS_service: delete snapshot
+activate VUFS_service
+Syncronization_service <-- VUFS_service: result
+deactivate VUFS_service
+deactivate Syncronization_service
+@enduml
+
+@startuml create delta snapshot
+
+@enduml
+
+@startuml monitoring block structure on the ariADDna storage in a cloud resources
+
+@enduml
+
+@startuml monitoring connection statistic to the ariADDna storage in a cloud resources
+
+@enduml
+
+@startuml monitoring use area on the ariADDna storage in a cloud resources
+
+@enduml
+
+@startuml change resource allocation strategy
+
+@enduml
+
+@startuml change max use limit for a cloud
+
+@enduml
+
+@startuml first start: initialization empty local storage
+
+@enduml
+
+@startuml first start: download all file from master metatable
+
+@enduml
+
+@startuml synchronization whit VUFS
+
+@enduml

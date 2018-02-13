@@ -1,13 +1,16 @@
 # VUFS specification v0.5 #
 
 
-## Block of data from local file (Block) ##
+## Data structures ##
+
+
+### Block of data from local file (Block) ###
 
 Block it is elementary unity in ariADDna storage. Block contain local file content of 0-5МB parts.
 On cloud resources blocks save on path:
 
 ```bash
- <root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat
+<root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat
 ```
 
 Block has nex fields:
@@ -60,19 +63,19 @@ Variant serialization algorithm: (need investigation what more performance)
 - Krio: https://blog.hazelcast.com/kryo-serializer/, https://github.com/EsotericSoftware/kryo#quickstart.
 
 
-## Метафайл (Metafile) ##
+### Metafile ###
 
 Метафайл это по факту одна из вершин ациклического графа и на локальной файловой системе метаблоки это файлы или директории, физически представленного как струкрура:
 
-* version 		        тип string
-* file uuid             тип string
-* parrent file uuid     тип string
-* child files uuid []   тип set<string>
-* blocks uuid []        тип list<string>
-* acl			        (в версии выше 1.1)
-* properties			тип map<string,string>
-* allocate strategy		тип enum
-* blocks allocate [] 	тип map<block uuid, cloud uuid>
+* version - type: string
+* file uuid - type: string
+* parrent file uuid - type: string
+* child files uuid [] - type: set<string>
+* blocks uuid [] - type: list<string>
+* acl - (in version more 1.1.0)
+* properties - type: map<string,string>
+* allocate strategy - type: enum
+* blocks allocate [] - type: map<block uuid, cloud uuid>
 
 version - version for format of Metafile, template: 
 
@@ -80,18 +83,26 @@ version - version for format of Metafile, template:
 <release version>.<major version>.<minor version>
 ```
 
-file uuid           - uuid файла в VUFS глобален для сети ariADDna
-parrent file uuid   - uuid родительской директории
+file uuid - uuid файла в VUFS глобален для сети ariADDna
+
+parrent file uuid - uuid родительской директории
+
 child files uuid [] - множество uuid файлов принадлежащих директории
-blocks uuid []      - упорядоченный массив uuid блоков данных, порядок блоков всегда соответствует их block number
-acl                 - Access Control List в версии 1 отсутствует и создает по умолчанию от текущего пользователя
-properties          - Свойства файла/директории (время создания, модификации, ...), пока просто map<string,string>
-allocate strategy	- стратегия распределения блоков файла по доступным облакам, наследуется от родительской директории.
-					  Стратегии распределния пользователь может выдрать только для директорий находящихся в корне VUFS.
-					  Далее по дереву директории происходит наследование значения этого свойства.
+
+blocks uuid [] - упорядоченный массив uuid блоков данных, порядок блоков всегда соответствует их block number
+
+acl - Access Control List в версии 1 отсутствует и создает по умолчанию от текущего пользователя
+
+properties - Свойства файла/директории (время создания, модификации, ...), пока просто map<string,string>
+
+allocate strategy - стратегия распределения блоков файла по доступным облакам, наследуется от родительской директории.
+Стратегии распределния пользователь может выдрать только для директорий находящихся в корне VUFS.
+Далее по дереву директории происходит наследование значения этого свойства.
+
 blocks allocate [] 	- карта расположения блоков на облачных ресурсах (см ConcurrentHashMap<block uuid, cloud uuid>)
 
-## Таблица метаданных (Metatable) ##
+
+### Таблица метаданных (Metatable) ###
 
 Таблица метаданных это ядро VUFS, она эмулирует в себе ациклический граф.
 таблиц метаданных может быть неогранниченное число (конфигурируемы параметр: max количество snapshot + 1) для каждого пользователя.
@@ -100,10 +111,10 @@ blocks allocate [] 	- карта расположения блоков на об
 
 Структура Metatable:
 
-* version		            тип string
-* type			            тип enum
-* metafiles uuid []	        тип set<string>
-* last update timestamp     тип long
+* version - type: string
+* type - type: enum
+* metafiles uuid [] - type: set<string>
+* last update timestamp - type: long
 
 version - version for format of Metatable, template: 
 
@@ -111,8 +122,10 @@ version - version for format of Metatable, template:
 <release version>.<major version>.<minor version>
 ```
 
-type		      	  - признак типа metatable, может принимать значения master или snapshot
-metafiles uuid []     - неупорядоченное множество метафайлов, это Copy-On-Write структура (см CopyOnWriteArraySet<Metafile> в JDK)
+type - признак типа metatable, может принимать значения master или snapshot
+
+metafiles uuid [] - неупорядоченное множество метафайлов, это Copy-On-Write структура (см CopyOnWriteArraySet<Metafile> в JDK)
+
 last update timestamp - время последнего обновления данных в metatable
 
 Чтобы сделать snapshot нам достаточно взять итератор от metafiles uuid [] и сохранить его как отдельную metatable. 
@@ -120,14 +133,14 @@ last update timestamp - время последнего обновления д�
 
 Все metatable переодически синхронизируется по всем устройствам пользователя и серверам ariADDna, тем самым обеспечивая её отказоустойчивость.
 
-Планируем начиная с версии 1.1 включить поддержку бекапа metatable по p2p. А примерно с версии 1.2 p2p передачу файлов. 
+Планируем начиная с версии 1.1.0 включить поддержку бекапа metatable по p2p. А примерно с версии 1.2 p2p передачу файлов. 
 Устройства держат коннект p2p используя системную файловую БД на облачных провайдерах. В случае недоступности серверов ariADDna мастер 
 metatable выбирается та, которая содержит наибольший last update timestamp.
 
 
-## Системная файловая БД ##
+### Системная файловая БД ###
 
-Планируем начиная с версии 1.1 только бекап master metatable
+Планируем начиная с версии 1.1.0 только бекап master metatable
 
 SQLite БД используемая в системных целях, например для нахождения всех активных устройств пользователя для установления p2p соединения.
 Блок храниться по пути <root of storage>/ariaddna-storage/.ariaddna-system/system.db
@@ -146,7 +159,7 @@ SQLite БД используемая в системных целях, напр�
 Возможно использовать SaaS решение например, аналог Firebase или посмотреть в сторону служебной p2p сети.
 
 
-## Генерация uuid ##
+### Генерация uuid ###
 
 В сети ariADDna каждый блок и файл или директория имеют глобальные UUID. Такая организация позволит легко предоставлять совместный доступ участникам сети.
 Однако пользователь и их устройства имеют обычные UUID.
@@ -154,16 +167,74 @@ SQLite БД используемая в системных целях, напр�
 Распределенная генерация UUID, стандартный класс Java UUID (проверить на коллизии).
 
 
+## Service interaction sequences  ##
 
+### Create full snapshot ###
 
+[[img/vufs/create_1.png]]
 
+### Create new directory on VUFS ###
 
+[[img/vufs/create_2.png]]
 
+### Create new file on VUFS ###
 
+[[img/vufs/create_3.png]]
 
+### Delete exists directory on VUFS ###
 
+[[img/vufs/delete_1.png]]
 
+### Delete exists file on VUFS (case 1) ###
 
+In this case metafile don't include to any snapshot.
 
+[[img/vufs/delete_2.png]]
 
-[[img/storage_manager/Save_User_in_system_DB.png]]
+### Delete exists file on VUFS (case 2) ###
+
+In this case metafile include in one or more snapshot.
+
+[[img/vufs/delete_3.png]]
+
+### Delete full snapshot (case 1) ###
+
+In this case block include to mastertable or any other snapshot.
+
+[[img/vufs/delete_4.png]]
+
+### Delete full snapshot (case 2) ###
+
+In this case block not include to mastertable or any other snapshot.
+
+[[img/vufs/delete_5.png]]
+
+### Modificate content exists file on VUFS (case 1) ###
+
+In this case new block equals old block exist in metatable and not include to any snapshot.
+
+[[img/vufs/modif_1.png]]
+
+### Modificate content exists file on VUFS (case 2) ###
+
+In this case new block not equals old block exist in metatable and old block include to some snapshot.
+
+[[img/vufs/modif_2.png]]
+
+### Modificate content exists file on VUFS (case 3) ###
+
+In this case new block not equals old block exist in metatable and old block not include to any snapshot.
+
+[[img/vufs/modif_3.png]]
+
+### Modificate content exists file on VUFS (variant 1) ###
+
+It's simple method use overwrite all blocks incude in metafile.
+
+[[img/vufs/modif_4.png]]
+
+### Modificate exists directory on VUFS (variant 2) ###
+
+It's method upload only chages blocks.
+
+[[img/vufs/modif_5.png]]
