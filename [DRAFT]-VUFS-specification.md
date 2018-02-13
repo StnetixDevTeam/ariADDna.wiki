@@ -185,35 +185,29 @@ In this case metafile include in one or more snapshot.
 
 [[img/vufs/delete_3.png]]
 
-### Modificate content exists file on VUFS (case 1) ###
-
-In this case new block equals old block exist in metatable and not include to any snapshot.
-
-[[img/vufs/modif_1.png]]
-
-### Modificate content exists file on VUFS (case 2) ###
-
-In this case new block not equals old block exist in metatable and old block include to some snapshot.
-
-[[img/vufs/modif_2.png]]
-
-### Modificate content exists file on VUFS (case 3) ###
-
-In this case new block not equals old block exist in metatable and old block not include to any snapshot.
-
-[[img/vufs/modif_3.png]]
-
 ### Modificate content exists file on VUFS (variant 1) ###
 
 It's simple method use overwrite all blocks incude in metafile.
 
 [[img/vufs/modif_4.png]]
 
-### Modificate exists directory on VUFS (variant 2) ###
+### Modificate content exists file on VUFS (variant 2 case 1) ###
 
-It's method upload only chages blocks.
+It's method upload only chages blocks. In this case new block equals old block exist in metatable and not include to any snapshot.
 
-[[img/vufs/modif_5.png]]
+[[img/vufs/modif_1.png]]
+
+### Modificate content exists file on VUFS (variant 2 case 2) ###
+
+It's method upload only chages blocks. In this case new block not equals old block exist in metatable and old block include to some snapshot.
+
+[[img/vufs/modif_2.png]]
+
+### Modificate content exists file on VUFS (variant 2 case 3) ###
+
+It's method upload only chages blocks. In this case new block not equals old block exist in metatable and old block not include to any snapshot.
+
+[[img/vufs/modif_3.png]]
 
 ### Create new directory on VUFS ###
 
@@ -222,6 +216,10 @@ It's method upload only chages blocks.
 ### Delete exists directory on VUFS ###
 
 [[img/vufs/delete_1.png]]
+
+### Modificate exists directory on VUFS ###
+
+[[img/vufs/modif_5.png]]
 
 ### Create full snapshot ###
 
