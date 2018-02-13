@@ -12,11 +12,7 @@ Index of specification:
 ### Block of data from local file (Block) ###
 
 Block it is elementary unity in ariADDna storage. Block contain local file content of 0-5МB parts.
-On cloud resources blocks save on path:
-
-```bash
-<root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat
-```
+On cloud resources blocks save on path: ``<root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat``
 
 Block has nex fields:
 
@@ -28,13 +24,7 @@ Block has nex fields:
 * timestamp - type: long
 * size - type: long
 
-version - version for format of block, template: 
-
-```text
-<release version>.<major version>.<minor version>
-```
-
-the first version 0.0.0
+version - version for format of block, template: ``<release version>.<major version>.<minor version>`` the first version 0.0.0
 
 - release version - increment when build new codebase with large changes (it changes can crash backward compatibility) examples: change format, deprecated features.
 - major version   - increment when build new codebase with large changes (it changes can't crash backward compatibility) example: bugfix.
@@ -70,106 +60,67 @@ Variant serialization algorithm: (need investigation what more performance)
 
 ### Metafile ###
 
-Метафайл это по факту одна из вершин ациклического графа и на локальной файловой системе метаблоки это файлы или директории, физически представленного как струкрура:
+Metafile it's one of many vertex acyclic graph and on local filesystem metafile equals local files and directory.
+
+Metafile has next fields:
 
 * version - type: string
 * file uuid - type: string
-* parrent file uuid - type: string
+* parent file uuid - type: string
 * child files uuid [] - type: set<string>
 * blocks uuid [] - type: list<string>
-* acl - (in version more 1.1.0)
+* acl - (only in version more 1.1.0)
 * properties - type: map<string,string>
 * allocate strategy - type: enum
 * blocks allocate [] - type: map<block uuid, cloud uuid>
 
-version - version for format of Metafile, template: 
+version - version for format of Metafile, template: ``<release version>.<major version>.<minor version>``.
 
-```text
-<release version>.<major version>.<minor version>
-```
+file uuid - global UUID of file on VUFS, the ariADDna storage network can't has two metafile with one UUID. 
 
-file uuid - uuid файла в VUFS глобален для сети ariADDna
+parent file uuid - UUID of parent metafile (parent directory).
 
-parrent file uuid - uuid родительской директории
+child files uuid [] - set of files UUID contain in this metafile (if this metafile is directory).
 
-child files uuid [] - множество uuid файлов принадлежащих директории
+blocks uuid [] - ordered array of blocks UUI, order block always equals block number in the local file.
 
-blocks uuid [] - упорядоченный массив uuid блоков данных, порядок блоков всегда соответствует их block number
+acl - Access Control List (not implemented in version 1.0.0 and make by default owner file as current user for process).
 
-acl - Access Control List в версии 1 отсутствует и создает по умолчанию от текущего пользователя
+properties - standard properties of file/directory (creation time, modification time, ...), implemented as ``map<string,string>``.
 
-properties - Свойства файла/директории (время создания, модификации, ...), пока просто map<string,string>
+allocate strategy - block allocation strategy on cloud resources inherited for parent metafile.
+User can set block allocation strategy only for metafile (directory) location on root VUFS.
 
-allocate strategy - стратегия распределения блоков файла по доступным облакам, наследуется от родительской директории.
-Стратегии распределния пользователь может выдрать только для директорий находящихся в корне VUFS.
-Далее по дереву директории происходит наследование значения этого свойства.
-
-blocks allocate [] 	- карта расположения блоков на облачных ресурсах (см ConcurrentHashMap<block uuid, cloud uuid>)
+blocks allocate [] 	- allocation blocks map on cloud resource (implemented as ConcurrentHashMap<block uuid, cloud uuid>)
 
 
-### Таблица метаданных (Metatable) ###
+### Metatable ###
 
-Таблица метаданных это ядро VUFS, она эмулирует в себе ациклический граф.
-таблиц метаданных может быть неогранниченное число (конфигурируемы параметр: max количество snapshot + 1) для каждого пользователя.
-Только одна таблица в данный момент времени может быть основной.
-Физически Metatable это Copy-On-Write структура содержащая множество метафайлов.
+Metatable it's kernel structure of VUFS and implementing as acyclic graph.
+VUFS can have many metatables, but only one of them can be master table. The max count of metatable need set in system configuration parameter.
+Metatable implementing as Copy-On-Write structure.
 
-Структура Metatable:
+Metatable has next fileds:
 
 * version - type: string
 * type - type: enum
-* metafiles uuid [] - type: set<string>
+* metafiles uuid [] - type: ``set<string>``
 * last update timestamp - type: long
 
-version - version for format of Metatable, template: 
+version - version for format of Metatable, template: ``<release version>.<major version>.<minor version>``.
 
-```text
-<release version>.<major version>.<minor version>
-```
+type - flag of type metatable, can has value: master or snapshot.
 
-type - признак типа metatable, может принимать значения master или snapshot
+metafiles uuid [] - not ordered set of metafile, it's Copy-On-Write structure (implementing on ``CopyOnWriteArraySet<E>`` from JDK).
 
-metafiles uuid [] - неупорядоченное множество метафайлов, это Copy-On-Write структура (см CopyOnWriteArraySet<Metafile> в JDK)
+last update timestamp - last timestamp update metatable.
 
-last update timestamp - время последнего обновления данных в metatable
+Snapshot it's metatable too, but has in type field value equals "snapshot".  
+Because metatable use CoW structure for make snaphot you can get iterator and safe it as separate map in snapshot metatable.
+ 
+For snapshot field last update timestamp has value timestamp when snapshot has be created. All metatable with type snapshot should be use only read-only mode.
 
-Чтобы сделать snapshot нам достаточно взять итератор от metafiles uuid [] и сохранить его как отдельную metatable. 
-А last update timestamp будет для snapshot временем его создания. Все metatable с типом snapshot должны быть доступны только в режиме read-only.
-
-Все metatable переодически синхронизируется по всем устройствам пользователя и серверам ariADDna, тем самым обеспечивая её отказоустойчивость.
-
-Планируем начиная с версии 1.1.0 включить поддержку бекапа metatable по p2p. А примерно с версии 1.2 p2p передачу файлов. 
-Устройства держат коннект p2p используя системную файловую БД на облачных провайдерах. В случае недоступности серверов ariADDna мастер 
-metatable выбирается та, которая содержит наибольший last update timestamp.
-
-
-### Системная файловая БД ###
-
-Планируем начиная с версии 1.1.0 только бекап master metatable
-
-SQLite БД используемая в системных целях, например для нахождения всех активных устройств пользователя для установления p2p соединения.
-Блок храниться по пути <root of storage>/ariaddna-storage/.ariaddna-system/system.db
-
-Структура БД:
-* Таблица version
-* Таблица devices
-	- device uuid
-	- ip addr v4
-	- ip addr v6
-	- port (открытый порт, который слушает клиент. Если клиент за NAT коннект не пройдет. Можно подумать в сторону STUN или DHT)
-	- last active timestamp
-
-Во время работы устройства клиента переодически обновляют запись last active timestamp текущим EPOCH timestamp.
-Подумать: О механизм проверки записи.(перемещать в папк лок для блокировки?)
-Возможно использовать SaaS решение например, аналог Firebase или посмотреть в сторону служебной p2p сети.
-
-
-### Генерация uuid ###
-
-В сети ariADDna каждый блок и файл или директория имеют глобальные UUID. Такая организация позволит легко предоставлять совместный доступ участникам сети.
-Однако пользователь и их устройства имеют обычные UUID.
-
-Распределенная генерация UUID, стандартный класс Java UUID (проверить на коллизии).
+All metatable in periodic run synchronization on all client devises and ariADDna server. For it mechanism use for make restore when metatable is corrupt.
 
 
 ## Service interaction sequences  ##
@@ -316,7 +267,7 @@ Service has public methods:
 
 private methods:
 
-* create next block from local file (block can from 0 to max size is set in configuration, now it is 5MB. local size write in filed "size" of Block struc.)
+* create next block from local file (block can from 0 to max size is set in configuration, now it is 5MB. local size write in filed "size" of Block structures.)
 
 
 ### Resource Policy service ###
@@ -384,11 +335,7 @@ private methods:
 * get operation statistics
 
 Note: Call Allocate service for get next target cloud resource.
-In the cloud for store blocks use path: 
-
-```bassh
-<root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat
-```
+In the cloud for store blocks use path: ``<root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat``
 
 For example:
 
