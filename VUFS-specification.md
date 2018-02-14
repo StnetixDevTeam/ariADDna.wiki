@@ -8,7 +8,6 @@ Index of specification:
 
 ## Data structures ##
 
-
 ### Block of data from local file (Block) ###
 
 Block it is elementary unity in ariADDna storage. Block contain local file content of 0-5МB parts.
@@ -31,10 +30,10 @@ version - version for format of block, template: ``<release version>.<major vers
 - minor version   - increment when build new codebase with large changes (it changes can crash backward compatibility) examples: refactoring, add features in release.
 
 block uuid - UUID ID of block (the block uuid is part of blocks name, duplicate in this field for protect to rename file on cloud)
-		when we detect rename we run grab files in directory process and restore correct name of file.
-        UUID it's: hash(block payload + file uuid), VUFS work as CopyOnWrite filesystem, then all blocks will be immutable. CoW helping make fast snapshot. 
-		Blocks can't delete from cloud resource if this block include to any snapshot.
-        Also this hash (contain in UUID) use for error control in payload. But restore of payload work over resource allocation strategy on cloud resources. 
+when we detect rename we run grab files in directory process and restore correct name of file.
+UUID it's: hash(block payload + file uuid), VUFS work as CopyOnWrite filesystem, then all blocks will be immutable. CoW helping make fast snapshot. 
+Blocks can't delete from cloud resource if this block include to any snapshot.
+Also this hash (contain in UUID) use for error control in payload. But restore of payload work over resource allocation strategy on cloud resources. 
 
 For calculate hash block need use fast algorithm.
 Variant hash algorithm: (need investigation what more performance and collision effect)
@@ -56,7 +55,6 @@ Block save on disk or cloud use serialization for class Block.
 Variant serialization algorithm: (need investigation what more performance)
 - FAST: https://github.com/RuedigerMoeller/fast-serialization
 - Krio: https://blog.hazelcast.com/kryo-serializer/, https://github.com/EsotericSoftware/kryo#quickstart.
-
 
 ### Metafile ###
 
@@ -91,8 +89,7 @@ properties - standard properties of file/directory (creation time, modification 
 allocate strategy - block allocation strategy on cloud resources inherited for parent metafile.
 User can set block allocation strategy only for metafile (directory) location on root VUFS.
 
-blocks allocate [] 	- allocation blocks map on cloud resource (implemented as ConcurrentHashMap<block uuid, cloud uuid>)
-
+blocks allocate [] - allocation blocks map on cloud resource (implemented as ConcurrentHashMap<block uuid, cloud uuid>)
 
 ### Metatable ###
 
@@ -115,15 +112,14 @@ metafiles uuid [] - not ordered set of metafile, it's Copy-On-Write structure (i
 
 last update timestamp - last timestamp update metatable.
 
-Snapshot it's metatable too, but has in type field value equals "snapshot".  
+Snapshot it's metatable too, but has in type field value equals "snapshot".
 Because metatable use CoW structure for make snaphot you can get iterator and safe it as separate map in snapshot metatable.
- 
+
 For snapshot field last update timestamp has value timestamp when snapshot has be created. All metatable with type snapshot should be use only read-only mode.
 
 All metatable in periodic run synchronization on all client devises and ariADDna server. For it mechanism use for make restore when metatable is corrupt.
 
-
-## Service interaction sequences  ##
+## Service interaction sequences ##
 
 ### Create new file on VUFS ###
 
@@ -193,7 +189,6 @@ In this case block not include to mastertable or any other snapshot.
 
 [[img/vufs/delete_5.png]]
 
-
 ## List of VUFS service ##
 
 ### VUFS service ###
@@ -252,7 +247,6 @@ Get first block for each local file (run Block Manipulation service)
 Run Cloud Transfer service for move block on clouds.
 Repeat for next block in file (see sequence diagram "create new file")
 
-
 ### Block Manipulation service ###
 
 Goal: Management blocks from convert local file to VUFS and vise versa.
@@ -269,7 +263,6 @@ private methods:
 
 * create next block from local file (block can from 0 to max size is set in configuration, now it is 5MB. local size write in filed "size" of Block structures.)
 
-
 ### Resource Policy service ###
 
 Goal: Management resource policy of use cloud resource. This service store setting of max usage and current usage of cloud resource.
@@ -280,7 +273,6 @@ Service has public methods:
 * set max limit of use cloud resource (after set limit need call AllocateService.handleChangeLimits)
 * get free resource (return collection available free space of each clouds)
 * update state of use cloud resource
-
 
 ### Allocate service ###
 
@@ -301,7 +293,6 @@ private methods:
 Note: Called before Cloud Transfer service upload each next block 
 Call Create VUFS service for write block location in blocks allocate map.
 
-
 ### Statistic service ###
 
 Goal: Collected statistic and export updates to other services.
@@ -316,7 +307,6 @@ private methods:
 
 Note: Called after Cloud Transfer service upload/download blocks and generate statistic.
 Get statistic for client and call Resource Policy service for update state of use cloud resource
-
 
 ### Cloud Transfer service (old name: REST cloud client) ###
 
