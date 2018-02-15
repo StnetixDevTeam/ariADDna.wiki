@@ -1,4 +1,4 @@
-# VUFS specification v0.5 #
+# VUFS specification v0.0.5 #
 
 Index of specification:
 
@@ -23,11 +23,13 @@ Block has nex fields:
 * timestamp - type: long
 * size - type: long
 
-version - version for format of block, template: ``<release version>.<major version>.<minor version>`` the first version 0.0.0
+version - version for format of block, template: ``<release version>.<major version>.<minor version>``:
 
 - release version - increment when build new codebase with large changes (it changes can crash backward compatibility) examples: change format, deprecated features.
 - major version   - increment when build new codebase with large changes (it changes can't crash backward compatibility) example: bugfix.
 - minor version   - increment when build new codebase with large changes (it changes can crash backward compatibility) examples: refactoring, add features in release.
+
+It's version equals in block, metafile, metatable and VUFS specification (Current version is **0.0.5**).
 
 block uuid - UUID ID of block (the block uuid is part of blocks name, duplicate in this field for protect to rename file on cloud)
 when we detect rename we run grab files in directory process and restore correct name of file.
