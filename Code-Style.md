@@ -30,6 +30,7 @@ First step add new scope "stnetix.com".
 * Press "+" icon for add new scope and type name "stnetix.com" and select "Share scope".
 * Select "Production Classes", "Test Classes" and press "Include Recursively".
 * Press "Apply".
+* Press "Ok" (fix for init scope because IDEA 2016.1.1 don't apply setting without press "Ok").
 
 So you can read the [official instruction from JetBrains](https://www.jetbrains.com/help/idea/scopes.html).
 
