@@ -45,6 +45,7 @@ Second step add copyright profiles.
 * Press "+" icon for add new references scope to copyright.
 * Set "stnetix.com" as scope and copyright.
 * Press "Apply".
+* Press "Ok".
 
 ## Line length
 
@@ -146,23 +147,25 @@ Switch to this created scheme?" select "Yes".
 * Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
 * Select in tree view "Editor" -> "CodeStyle" -> "Java" and select "Scheme" as "Stnetix CodeProfile".
 * Press "Apply".
+* Press "Ok".
 
 
 #### IntelliJ Specific
 
 Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml) file.
 
-1. Update `.idea/codeStyleSettings.xml` with [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml)
-1. Restart IntelliJ
+Update settinf from [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
 
 * Open File -> Settings.
 * Type "Code" into search string and select "Code Style".
-* Press button "Manage" and "Import..." in the next open dialog.
-* Select "IDEA CodeStyle XML" and press "Ok"
-* In the next dialog selected select file [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml).
-* On "Import Scheme" dialog select from "Stnetix CodeProfile" to set checkbox "Current scheme".
+* Press button "Manage".
+* Select "Stnetix CodeProfile" and "Import..." in the next open dialog.
+* Select "CheckStyle Configuration" and press "Ok"
+* In the next dialog selected select file [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml).
+* Press "Ok" and you see note about configuration was updated.
 * Press button "Close".
 * Press "Apply".
+* Press "Ok".
 
 
 #### Add CheckStyle plugin to IntelliJ
