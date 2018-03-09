@@ -187,9 +187,9 @@ IntelliJ with plugin checkstyle can online show chechstyle issue in the editor a
 * Type "checkstyle" in the search string and select "Checkstyle" from tree view
 * In "Configuration File" table press "+"
 * In the opened dialog set "Description" as "stnetix.com"
-* "Use a local Checkstyle file", browse path to file [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml) and set checkbox "Store relative to project location".
+* "Use a local Checkstyle file", browse path to file [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml) and set checkbox "Store relative to project location".
 * Press "Next" button.
-* In the table add value absolute path to [doc/codestyle/header.regexp](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.regexp) file.
+* In the table add value absolute path to [doc/codestyle/header.regexp](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.regexp) file and press "Next".
 * Press "Finish"
 * Set "Active" checkbox.
 * Set "Apply" and "Ok" button.
