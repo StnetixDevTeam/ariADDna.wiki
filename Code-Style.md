@@ -152,9 +152,7 @@ Switch to this created scheme?" select "Yes".
 
 #### IntelliJ Specific
 
-Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/idea-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/idea-java-style.xml) file.
-
-Update settinf from [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
+Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
 
 * Open File -> Settings.
 * Type "Code" into search string and select "Code Style".
