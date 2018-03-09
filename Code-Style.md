@@ -47,11 +47,19 @@ Second step add copyright profiles.
 * Press "Apply".
 * Press "Ok".
 
-## Line length
+
+## Codestyle format
+
+The next codestyle setting will be set when your import configuration files.
+
+
+### Line length
 
 Set to `100`
 
-## Import statements
+### Import statements
+
+The "Class count to use import with '*'" and "Names count to use static import with'*'" is `999`.
 
 The order of import statements is:
 
@@ -69,8 +77,46 @@ The order of import statements is:
 - blank line
 - import `com.stnetix.*`
 
+## Formatter Setting
 
-## Comments
+For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
+
+### IntelliJ
+
+IntelliJ can import eclipse formatter file.
+
+* Open File -> Settings.
+* Type "Code" into search string and select "Code Style".
+* Press button "Manage" and "Import..." in the next open dialog.
+* Select "Eclipse XML Profile" and press "Ok"
+* In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
+* On request "Scheme 'Stnetix CodeProfile' was copied to be used as the project scheme.
+Switch to this created scheme?" select "Yes".
+* Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
+* Select in tree view "Editor" -> "CodeStyle" -> "Java" and select "Scheme" as "Stnetix CodeProfile".
+* Press "Apply".
+* Press "Ok".
+
+
+#### IntelliJ Specific
+
+Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
+
+* Open File -> Settings.
+* Type "Code" into search string and select "Code Style".
+* Press button "Manage".
+* Select "Stnetix CodeProfile" and "Import..." in the next open dialog.
+* Select "CheckStyle Configuration" and press "Ok"
+* In the next dialog selected select file [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml).
+* Press "Ok" and you see note about configuration was updated.
+* Press button "Close".
+* Press "Apply".
+* Press "Ok".
+
+
+## Other recomendation
+
+### Comments
 
 Comments are always placed at independent line.  
 Do not append the comment at the end of the line.
@@ -86,7 +132,7 @@ Do not append the comment at the end of the line.
   KeyStorePassword password = transformer.keyStorePasswordDTOToEntity(passwordDTO);
 ```
 
-## Commit message
+### Commit message
 
 Follow the widely used format:
 
@@ -127,43 +173,6 @@ Checkstyle runs as part of maven `validate` lifecycle.
 You can call it manually like `./mvnw validate` or `./mvnw checkstyle:checkstyle`.
 
 checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
-
-
-## Formatter Setting
-
-For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
-
-### IntelliJ
-
-IntelliJ can import eclipse formatter file.
-
-* Open File -> Settings.
-* Type "Code" into search string and select "Code Style".
-* Press button "Manage" and "Import..." in the next open dialog.
-* Select "Eclipse XML Profile" and press "Ok"
-* In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
-* On request "Scheme 'Stnetix CodeProfile' was copied to be used as the project scheme.
-Switch to this created scheme?" select "Yes".
-* Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
-* Select in tree view "Editor" -> "CodeStyle" -> "Java" and select "Scheme" as "Stnetix CodeProfile".
-* Press "Apply".
-* Press "Ok".
-
-
-#### IntelliJ Specific
-
-Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
-
-* Open File -> Settings.
-* Type "Code" into search string and select "Code Style".
-* Press button "Manage".
-* Select "Stnetix CodeProfile" and "Import..." in the next open dialog.
-* Select "CheckStyle Configuration" and press "Ok"
-* In the next dialog selected select file [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml).
-* Press "Ok" and you see note about configuration was updated.
-* Press button "Close".
-* Press "Apply".
-* Press "Ok".
 
 
 #### Add CheckStyle plugin to IntelliJ
