@@ -28,7 +28,7 @@ First step add new scope "stnetix.com".
 * Open File -> Settings.
 * Type "Scopes" into search string and select "Scopes".
 * Press "+" icon for add new scope and type name "stnetix.com" and select "Share scope".
-* Select "Production Classes", "Test Classes" and press "Include Recursively".
+* Type in Pattern field:"src:com.stnetix..*||test:com.stnetix..*".
 * Press "Apply".
 * Press "Ok" (fix for init scope because IDEA 2016.1.1 don't apply setting without press "Ok").
 
