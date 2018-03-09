@@ -141,6 +141,8 @@ IntelliJ can import eclipse formatter file.
 * Press button "Manage" and "Import..." in the next open dialog.
 * Select "Eclipse XML Profile" and press "Ok"
 * In the next dialog selected select file [doc/code-style/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/code-style/eclipse-java-style.xml)
+* On request "Scheme 'Stnetix CodeProfile' was copied to be used as the project scheme.
+Switch to this created scheme?" select "Yes".
 * Once "Stnetix CodeProfile" is imported, select it and click "Copy to Project"
 * Select in tree view "Editor" -> "CodeStyle" -> "Java" and select "Scheme" as "Stnetix CodeProfile".
 * Press "Apply".
