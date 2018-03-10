@@ -50,38 +50,9 @@ Second step add copyright profiles.
 
 ## Codestyle format
 
-The next codestyle setting will be set when your import configuration files.
-
-
-### Line length
-
-Set to `100`
-
-### Import statements
-
-The "Class count to use import with '*'" and "Names count to use static import with'*'" is `999`.
-
-The order of import statements is:
-
-- import static `java.*`
-- import static `javax.*`
-- blank line
-- import static all other imports
-- blank line
-- import static `com.stnetix.*`
-- blank line
-- import `java.*`
-- import `javax.*`
-- blank line
-- import all other imports
-- blank line
-- import `com.stnetix.*`
-
-## Formatter Setting
-
 For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
 
-### IntelliJ
+#### Import format settings to IntelliJ IDEA
 
 IntelliJ can import eclipse formatter file.
 
@@ -98,7 +69,7 @@ Switch to this created scheme?" select "Yes".
 * Press "Ok".
 
 
-#### IntelliJ Specific
+#### Import checkstyle rule to IntelliJ IDEA
 
 Because some setting we can't import from Eclipse, we should did import other setting from [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
 
@@ -113,6 +84,58 @@ Because some setting we can't import from Eclipse, we should did import other se
 * Press "Apply".
 * Press "Ok".
 
+The next codestyle setting will be set when your import configuration files.
+
+
+#### Set other settings 
+
+Check that line length set to `100`
+
+* Open File -> Settings.
+* Type "Code" into search string and select "Code Style".
+* In the field "Hard wrap at" set `100` columns.
+* Press "Apply".
+* Press "Ok".
+
+### Import statements
+
+The "Class count to use import with '*'" and "Names count to use static import with'*'" is `999`.
+
+The order of import statements is:
+
+- import static all other imports
+- blank line
+- import static `com.stnetix.*`
+- blank line
+- import `java.*`
+- blank line
+- import `javax.*`
+- blank line
+- import all other imports
+- blank line
+- import `com.stnetix.*`
+
+Step for setting import order:
+
+* Open File -> Settings.
+* Type "Code" into search string and open group "Code Style".
+* Select "Java" and tab "Imports"
+* Set "Class count to use import with '*'" and "Names count to use static import with'*'" is `999`.
+* In the "Import Layout" set order for imports.
+1. import static all other imports
+1. blank line
+1. import static `com.stnetix.*`
+1. blank line
+1. import `java.*`
+1. blank line
+1. import `javax.*`
+1. blank line
+1. import all other imports
+1. blank line
+1. import `com.stnetix.*`
+* Set "Layout static imports separately"
+* Press "Apply".
+* Press "Ok".
 
 ## Other recomendation
 
