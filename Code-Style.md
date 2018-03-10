@@ -111,6 +111,8 @@ The order of import statements is:
 - blank line
 - import `javax.*`
 - blank line
+- import `javafx.*`
+- blank line
 - import all other imports
 - blank line
 - import `com.stnetix.*`
@@ -129,6 +131,8 @@ Step for setting import order:
 1. import `java.*`
 1. blank line
 1. import `javax.*`
+1. blank line
+1. import `javafx.*`
 1. blank line
 1. import all other imports
 1. blank line
