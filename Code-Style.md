@@ -48,6 +48,37 @@ Second step add copyright profiles.
 * Press "Ok".
 
 
+## Checkstyle
+
+Checkstyle runs as part of maven `validate` lifecycle.
+
+You can call it manually like `./mvnw validate` or `./mvnw checkstyle:checkstyle`.
+
+checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
+
+
+#### Add CheckStyle plugin to IntelliJ
+
+IntelliJ with plugin checkstyle can online show chechstyle issue in the editor area. For install this plugin did:
+
+* Open "File" -> "Settings" -> "Plugins" and press button "Browse repositories...".
+* Type "checkstyle" in the search string.
+* Select and install "CheckStyle-IDEA" plugin.
+* Restart IntelliJ
+* After restart open "File" -> "Settings"
+* Type "checkstyle" in the search string and select "Checkstyle" from tree view
+* In "Configuration File" table press "+"
+* In the opened dialog set "Description" as "stnetix.com"
+* "Use a local Checkstyle file", browse path to file [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml) and set checkbox "Store relative to project location".
+* Press "Next" button.
+* In the table add value absolute path to [doc/codestyle/header.regexp](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.regexp) file and press "Next".
+* Press "Finish"
+* Set "Active" checkbox.
+* Set "Apply" and "Ok" button.
+
+After this steps on "Toolbar Buttons" you can see button "CheckStyle". If you press this button you can see CheckStyle tab. On the this tab you can chek some files or packages on codestyle issue. For it set "Rules" as "stnetix.com" and press on of a button "Check Current File", "Check Module", "Check Project", "Check All Modified Files" or "Check Files in the Current Change List". After it in right area you can see list of issue.
+
+
 ## Codestyle format
 
 For both Eclipse and IntellJ, import [doc/codestyle/eclipse-java-style.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/eclipse-java-style.xml)
@@ -123,6 +154,7 @@ Step for setting import order:
 * Type "Code" into search string and open group "Code Style".
 * Select "Java" and tab "Imports"
 * Set "Class count to use import with '*'" and "Names count to use static import with'*'" is `999`.
+* Add package "com.stnetix.*" on the "Import Layout" area. For it press "+" and type "com.stnetix".
 * In the "Import Layout" set order for imports.
 1. import static all other imports
 1. blank line
@@ -191,34 +223,3 @@ Further paragraphs come after blank lines.
 
 - 50 char in title
 - Wrap the body at 72 char or less
-
-
-## Checkstyle
-
-Checkstyle runs as part of maven `validate` lifecycle.
-
-You can call it manually like `./mvnw validate` or `./mvnw checkstyle:checkstyle`.
-
-checkstyle file: [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml)
-
-
-#### Add CheckStyle plugin to IntelliJ
-
-IntelliJ with plugin checkstyle can online show chechstyle issue in the editor area. For install this plugin did:
-
-* Open "File" -> "Settings" -> "Plugins" and press button "Browse repositories...".
-* Type "checkstyle" in the search string.
-* Select and install "CheckStyle-IDEA" plugin.
-* Restart IntelliJ
-* After restart open "File" -> "Settings"
-* Type "checkstyle" in the search string and select "Checkstyle" from tree view
-* In "Configuration File" table press "+"
-* In the opened dialog set "Description" as "stnetix.com"
-* "Use a local Checkstyle file", browse path to file [doc/codestyle/checkstyle.xml](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/checkstyle.xml) and set checkbox "Store relative to project location".
-* Press "Next" button.
-* In the table add value absolute path to [doc/codestyle/header.regexp](https://github.com/StnetixDevTeam/ariADDna/blob/master/doc/codestyle/header.regexp) file and press "Next".
-* Press "Finish"
-* Set "Active" checkbox.
-* Set "Apply" and "Ok" button.
-
-After this steps on "Toolbar Buttons" you can see button "CheckStyle". If you press this button you can see CheckStyle tab. On the this tab you can chek some files or packages on codestyle issue. For it set "Rules" as "stnetix.com" and press on of a button "Check Current File", "Check Module", "Check Project", "Check All Modified Files" or "Check Files in the Current Change List". After it in right area you can see list of issue.
