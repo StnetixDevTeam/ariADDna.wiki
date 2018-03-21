@@ -103,14 +103,14 @@ Metatable has next fileds:
 
 * version - type: string
 * type - type: enum
-* metafiles uuid [] - type: ``set<string>``
+* metafiles metafile [] - type: ``set<metafile>``
 * last update timestamp - type: long
 
 version - version for format of Metatable, template: ``<release version>.<major version>.<minor version>``.
 
 type - flag of type metatable, can has value: master or snapshot.
 
-metafiles uuid [] - not ordered set of metafile, it's Copy-On-Write structure (implementing on ``CopyOnWriteArraySet<E>`` from JDK).
+metafiles metafile [] - not ordered set of metafile, it's Copy-On-Write structure (implementing on ``CopyOnWriteArraySet<E>`` from JDK).
 
 last update timestamp - last timestamp update metatable.
 
