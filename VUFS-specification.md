@@ -13,7 +13,7 @@ Index of specification:
 Block it is elementary unity in ariADDna storage. Block contain local file content of 0-5МB parts.
 On cloud resources blocks save on path: ``<root of storage>/ariaddna-storage/<file uuid>/<block uuid>.dat``
 
-Block has nex fields:
+Block has next fields:
 
 * version - type: string
 * block uuid - type: string
