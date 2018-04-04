@@ -1,4 +1,4 @@
-# VUFS specification v0.0.5 #
+# VUFS specification v0.0.6 #
 
 Index of specification:
 
@@ -29,7 +29,7 @@ version - version for format of block, template: ``<release version>.<major vers
 - major version   - increment when build new codebase with large changes (it changes can't crash backward compatibility) example: bugfix.
 - minor version   - increment when build new codebase with large changes (it changes can crash backward compatibility) examples: refactoring, add features in release.
 
-It's version equals in block, metafile, metatable and VUFS specification (Current version is **0.0.5**).
+It's version equals in block, metafile, metatable and VUFS specification (Current version is **0.0.6**).
 
 block uuid - UUID ID of block (the block uuid is part of blocks name, duplicate in this field for protect to rename file on cloud)
 when we detect rename we run grab files in directory process and restore correct name of file.
@@ -86,7 +86,7 @@ blocks uuid [] - ordered array of blocks UUI, order block always equals block nu
 
 acl - Access Control List (not implemented in version 1.0.0 and make by default owner file as current user for process).
 
-properties - standard properties of file/directory (creation time, modification time, ...), implemented as ``map<string,string>``.
+properties - standard properties of file/directory (creation time, modification time, ...), implemented as ``map<string,string>``. So in this map contain info about of file's type on local storage: key="typeOfFs" value= from enum ("FILE_TXT" for text file, "FILE_BIN" for binary file, "FILE_CRYPT" for encrypt file, "DIR" for directory)
 
 allocate strategy - block allocation strategy on cloud resources inherited for parent metafile.
 User can set block allocation strategy only for metafile (directory) location on root VUFS.
